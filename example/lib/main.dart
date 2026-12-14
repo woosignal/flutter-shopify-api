@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:woosignal_shopify_api/woosignal_shopify_api.dart';
 
 import 'endpoint_runner_page.dart';
@@ -10,10 +10,7 @@ const String _appKey = String.fromEnvironment('WOOSIGNAL_KEY');
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   if (_appKey.isNotEmpty) {
-    await WooSignalShopify.instance.init(
-      appKey: _appKey,
-      debugMode: true,
-    );
+    await WooSignalShopify.instance.init(appKey: _appKey, debugMode: true);
   }
   runApp(const ExampleApp());
 }
@@ -26,10 +23,7 @@ class ExampleApp extends StatelessWidget {
     return MaterialApp(
       title: 'WooSignal Shopify Explorer',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorSchemeSeed: Colors.indigo,
-        useMaterial3: true,
-      ),
+      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
       home: const ApiExplorerPage(),
     );
   }
@@ -49,7 +43,8 @@ class _ApiExplorerPageState extends State<ApiExplorerPage> {
     if (_appKey.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-            content: Text('Set WOOSIGNAL_KEY via --dart-define first.')),
+          content: Text('Set WOOSIGNAL_KEY via --dart-define first.'),
+        ),
       );
       return;
     }
@@ -67,11 +62,13 @@ class _ApiExplorerPageState extends State<ApiExplorerPage> {
         content: const Text('This clears the persisted customer session.'),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel')),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
           FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Log out')),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Log out'),
+          ),
         ],
       ),
     );
@@ -84,9 +81,11 @@ class _ApiExplorerPageState extends State<ApiExplorerPage> {
     if (_filter.isEmpty) return all;
     final q = _filter.toLowerCase();
     return all
-        .where((e) =>
-            e.title.toLowerCase().contains(q) ||
-            e.description.toLowerCase().contains(q))
+        .where(
+          (e) =>
+              e.title.toLowerCase().contains(q) ||
+              e.description.toLowerCase().contains(q),
+        )
         .toList();
   }
 
@@ -171,10 +170,15 @@ class _GroupSection extends StatelessWidget {
       children: [
         for (final e in endpoints)
           ListTile(
-            title:
-                Text(e.title, style: const TextStyle(fontFamily: 'monospace')),
-            subtitle: Text(e.description,
-                maxLines: 2, overflow: TextOverflow.ellipsis),
+            title: Text(
+              e.title,
+              style: const TextStyle(fontFamily: 'monospace'),
+            ),
+            subtitle: Text(
+              e.description,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
             trailing: e.requiresAuth
                 ? const Icon(Icons.lock_outline, size: 16)
                 : const Icon(Icons.chevron_right),

@@ -72,16 +72,18 @@ final List<Endpoint> kEndpoints = [
     description: 'Paginated list of products via the Storefront API.',
     inputs: const [
       EndpointInput(
-          key: 'first',
-          label: 'first',
-          defaultValue: '10',
-          keyboardType: TextInputType.number),
+        key: 'first',
+        label: 'first',
+        defaultValue: '10',
+        keyboardType: TextInputType.number,
+      ),
       EndpointInput(key: 'after', label: 'after (cursor)'),
       EndpointInput(
-          key: 'status',
-          label: 'status',
-          defaultValue: 'active',
-          hint: 'active | archived | draft'),
+        key: 'status',
+        label: 'status',
+        defaultValue: 'active',
+        hint: 'active | archived | draft',
+      ),
     ],
     run: (i) => _ws.getProducts(
       first: _int(i, 'first'),
@@ -95,9 +97,10 @@ final List<Endpoint> kEndpoints = [
     description: 'Fetch a single product by its ID.',
     inputs: const [
       EndpointInput(
-          key: 'productId',
-          label: 'productId',
-          hint: 'e.g. gid://shopify/Product/12345'),
+        key: 'productId',
+        label: 'productId',
+        hint: 'e.g. gid://shopify/Product/12345',
+      ),
       EndpointInput(key: 'fields', label: 'fields'),
     ],
     run: (i) => _ws.getProduct(
@@ -128,10 +131,11 @@ final List<Endpoint> kEndpoints = [
     inputs: const [
       EndpointInput(key: 'query', label: 'query', defaultValue: 'shirt'),
       EndpointInput(
-          key: 'first',
-          label: 'first',
-          defaultValue: '20',
-          keyboardType: TextInputType.number),
+        key: 'first',
+        label: 'first',
+        defaultValue: '20',
+        keyboardType: TextInputType.number,
+      ),
       EndpointInput(key: 'after', label: 'after (cursor)'),
     ],
     run: (i) => _ws.productSearch(
@@ -170,12 +174,8 @@ final List<Endpoint> kEndpoints = [
     group: 'Catalog',
     title: 'getProductImageCount',
     description: 'Number of images on a product.',
-    inputs: const [
-      EndpointInput(key: 'productId', label: 'productId'),
-    ],
-    run: (i) => _ws.getProductImageCount(
-      productId: _str(i, 'productId'),
-    ),
+    inputs: const [EndpointInput(key: 'productId', label: 'productId')],
+    run: (i) => _ws.getProductImageCount(productId: _str(i, 'productId')),
   ),
   Endpoint(
     group: 'Catalog',
@@ -184,7 +184,10 @@ final List<Endpoint> kEndpoints = [
     inputs: const [
       EndpointInput(key: 'productId', label: 'productId'),
       EndpointInput(
-          key: 'limit', label: 'limit', keyboardType: TextInputType.number),
+        key: 'limit',
+        label: 'limit',
+        keyboardType: TextInputType.number,
+      ),
     ],
     run: (i) => _ws.getProductVariants(
       productId: _str(i, 'productId') ?? '',
@@ -197,10 +200,11 @@ final List<Endpoint> kEndpoints = [
     description: 'Products via the REST API (filterable).',
     inputs: const [
       EndpointInput(
-          key: 'limit',
-          label: 'limit',
-          defaultValue: '10',
-          keyboardType: TextInputType.number),
+        key: 'limit',
+        label: 'limit',
+        defaultValue: '10',
+        keyboardType: TextInputType.number,
+      ),
       EndpointInput(key: 'title', label: 'title'),
       EndpointInput(key: 'vendor', label: 'vendor'),
     ],
@@ -219,10 +223,11 @@ final List<Endpoint> kEndpoints = [
     inputs: const [
       EndpointInput(key: 'id', label: 'collection id'),
       EndpointInput(
-          key: 'first',
-          label: 'first',
-          defaultValue: '10',
-          keyboardType: TextInputType.number),
+        key: 'first',
+        label: 'first',
+        defaultValue: '10',
+        keyboardType: TextInputType.number,
+      ),
       EndpointInput(key: 'after', label: 'after (cursor)'),
     ],
     run: (i) => _ws.getProductsByCollectionId(
@@ -235,9 +240,7 @@ final List<Endpoint> kEndpoints = [
     group: 'Collections',
     title: 'getCollectionsByIds',
     description: 'Look up multiple collections by ID.',
-    inputs: const [
-      EndpointInput(key: 'ids', label: 'ids (comma separated)'),
-    ],
+    inputs: const [EndpointInput(key: 'ids', label: 'ids (comma separated)')],
     run: (i) {
       final raw = _str(i, 'ids') ?? '';
       final ids = raw
@@ -297,10 +300,11 @@ final List<Endpoint> kEndpoints = [
     description: 'WooSignal app configuration.',
     inputs: const [
       EndpointInput(
-          key: 'encrypted',
-          label: 'encrypted',
-          defaultValue: 'false',
-          hint: 'true | false'),
+        key: 'encrypted',
+        label: 'encrypted',
+        defaultValue: 'false',
+        hint: 'true | false',
+      ),
     ],
     run: (i) => _ws.getApp(encrypted: _bool(i, 'encrypted') ?? false),
   ),
@@ -363,13 +367,17 @@ final List<Endpoint> kEndpoints = [
         'Creates a minimal test order. Inspect the body in the source.',
     inputs: const [
       EndpointInput(
-          key: 'email', label: 'email', defaultValue: 'demo@example.com'),
+        key: 'email',
+        label: 'email',
+        defaultValue: 'demo@example.com',
+      ),
       EndpointInput(key: 'variantId', label: 'variantId'),
       EndpointInput(
-          key: 'quantity',
-          label: 'quantity',
-          defaultValue: '1',
-          keyboardType: TextInputType.number),
+        key: 'quantity',
+        label: 'quantity',
+        defaultValue: '1',
+        keyboardType: TextInputType.number,
+      ),
     ],
     run: (i) {
       final order = ShopifyOrder(
@@ -392,18 +400,21 @@ final List<Endpoint> kEndpoints = [
     description: 'Create a Stripe payment intent for the cart total.',
     inputs: const [
       EndpointInput(
-          key: 'amount',
-          label: 'amount (cents)',
-          defaultValue: '1000',
-          keyboardType: TextInputType.number),
+        key: 'amount',
+        label: 'amount (cents)',
+        defaultValue: '1000',
+        keyboardType: TextInputType.number,
+      ),
       EndpointInput(
-          key: 'desc',
-          label: 'description',
-          defaultValue: 'WooSignal demo order'),
+        key: 'desc',
+        label: 'description',
+        defaultValue: 'WooSignal demo order',
+      ),
       EndpointInput(
-          key: 'email',
-          label: 'receipt email',
-          defaultValue: 'demo@example.com'),
+        key: 'email',
+        label: 'receipt email',
+        defaultValue: 'demo@example.com',
+      ),
     ],
     run: (i) => _ws.stripePaymentIntent(
       amount: _str(i, 'amount'),
@@ -420,15 +431,17 @@ final List<Endpoint> kEndpoints = [
     persistsSession: true,
     inputs: const [
       EndpointInput(
-          key: 'email',
-          label: 'email',
-          keyboardType: TextInputType.emailAddress),
+        key: 'email',
+        label: 'email',
+        keyboardType: TextInputType.emailAddress,
+      ),
       EndpointInput(key: 'password', label: 'password', obscureText: true),
       EndpointInput(
-          key: 'persist',
-          label: 'persist session',
-          defaultValue: 'true',
-          hint: 'true | false'),
+        key: 'persist',
+        label: 'persist session',
+        defaultValue: 'true',
+        hint: 'true | false',
+      ),
     ],
     run: (i) => _ws.authCustomerLogin(
       email: _str(i, 'email'),
@@ -443,18 +456,23 @@ final List<Endpoint> kEndpoints = [
     persistsSession: true,
     inputs: const [
       EndpointInput(
-          key: 'email',
-          label: 'email',
-          keyboardType: TextInputType.emailAddress),
+        key: 'email',
+        label: 'email',
+        keyboardType: TextInputType.emailAddress,
+      ),
       EndpointInput(key: 'password', label: 'password', obscureText: true),
       EndpointInput(key: 'firstName', label: 'firstName'),
       EndpointInput(key: 'lastName', label: 'lastName'),
       EndpointInput(
-          key: 'acceptsMarketing',
-          label: 'acceptsMarketing',
-          defaultValue: 'false'),
+        key: 'acceptsMarketing',
+        label: 'acceptsMarketing',
+        defaultValue: 'false',
+      ),
       EndpointInput(
-          key: 'persist', label: 'persist session', defaultValue: 'true'),
+        key: 'persist',
+        label: 'persist session',
+        defaultValue: 'true',
+      ),
     ],
     run: (i) => _ws.authCustomerRegister(
       email: _str(i, 'email'),
@@ -479,10 +497,11 @@ final List<Endpoint> kEndpoints = [
     requiresAuth: true,
     inputs: const [
       EndpointInput(
-          key: 'perPage',
-          label: 'perPage',
-          defaultValue: '20',
-          keyboardType: TextInputType.number),
+        key: 'perPage',
+        label: 'perPage',
+        defaultValue: '20',
+        keyboardType: TextInputType.number,
+      ),
       EndpointInput(key: 'after', label: 'after (cursor)'),
     ],
     run: (i) => _ws.authCustomerOrders(
@@ -516,7 +535,10 @@ final List<Endpoint> kEndpoints = [
       EndpointInput(key: 'province', label: 'province'),
       EndpointInput(key: 'zip', label: 'zip'),
       EndpointInput(
-          key: 'phone', label: 'phone', keyboardType: TextInputType.phone),
+        key: 'phone',
+        label: 'phone',
+        keyboardType: TextInputType.phone,
+      ),
     ],
     run: (i) => _ws.authCustomerUpdateAddress(
       address1: _str(i, 'address1'),
@@ -533,9 +555,10 @@ final List<Endpoint> kEndpoints = [
     description: 'Send a password reset email.',
     inputs: const [
       EndpointInput(
-          key: 'email',
-          label: 'email',
-          keyboardType: TextInputType.emailAddress),
+        key: 'email',
+        label: 'email',
+        keyboardType: TextInputType.emailAddress,
+      ),
     ],
     run: (i) => _ws.authCustomerForgotPassword(email: _str(i, 'email') ?? ''),
   ),

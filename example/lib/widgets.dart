@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:woosignal_shopify_api/woosignal_shopify_api.dart';
 
@@ -46,8 +46,11 @@ class JsonView extends StatelessWidget {
       ),
       child: SelectableText(
         json,
-        style:
-            const TextStyle(fontFamily: 'monospace', fontSize: 12, height: 1.4),
+        style: const TextStyle(
+          fontFamily: 'monospace',
+          fontSize: 12,
+          height: 1.4,
+        ),
       ),
     );
   }
@@ -101,8 +104,11 @@ class AuthChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.person_outline,
-                  size: 16, color: scheme.onSurfaceVariant),
+              Icon(
+                Icons.person_outline,
+                size: 16,
+                color: scheme.onSurfaceVariant,
+              ),
               const SizedBox(width: 4),
               Text(
                 'Guest',
@@ -141,9 +147,10 @@ void showRequestLogSheet(BuildContext context) {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: Row(
                 children: [
-                  const Text('Request log',
-                      style:
-                          TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+                  const Text(
+                    'Request log',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                  ),
                   const Spacer(),
                   TextButton.icon(
                     icon: const Icon(Icons.delete_sweep_outlined, size: 18),
@@ -166,8 +173,9 @@ void showRequestLogSheet(BuildContext context) {
                       child: Padding(
                         padding: EdgeInsets.all(32),
                         child: Text(
-                            'No requests yet. Run an endpoint to see it logged here.',
-                            textAlign: TextAlign.center),
+                          'No requests yet. Run an endpoint to see it logged here.',
+                          textAlign: TextAlign.center,
+                        ),
                       ),
                     );
                   }
@@ -196,7 +204,8 @@ void showRequestLogSheet(BuildContext context) {
                             Clipboard.setData(ClipboardData(text: body));
                             ScaffoldMessenger.of(ctx).showSnackBar(
                               const SnackBar(
-                                  content: Text('Copied to clipboard')),
+                                content: Text('Copied to clipboard'),
+                              ),
                             );
                           },
                         ),

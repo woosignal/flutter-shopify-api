@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'endpoints.dart';
@@ -38,9 +38,7 @@ class _EndpointRunnerPageState extends State<EndpointRunnerPage> {
   Future<void> _run() async {
     if (_running) return;
     setState(() => _running = true);
-    final inputs = {
-      for (final e in _controllers.entries) e.key: e.value.text,
-    };
+    final inputs = {for (final e in _controllers.entries) e.key: e.value.text};
     final entry = await runEndpoint(widget.endpoint, inputs);
     if (!mounted) return;
     setState(() {
@@ -59,23 +57,24 @@ class _EndpointRunnerPageState extends State<EndpointRunnerPage> {
     final endpoint = widget.endpoint;
     final entry = _lastEntry;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(endpoint.title),
-      ),
+      appBar: AppBar(title: Text(endpoint.title)),
       body: SafeArea(
         top: false,
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text(endpoint.description,
-                style: Theme.of(context).textTheme.bodyMedium),
+            Text(
+              endpoint.description,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
             const SizedBox(height: 8),
             Wrap(
               spacing: 6,
               children: [
                 Chip(
-                    label: Text(endpoint.group),
-                    visualDensity: VisualDensity.compact),
+                  label: Text(endpoint.group),
+                  visualDensity: VisualDensity.compact,
+                ),
                 if (endpoint.requiresAuth)
                   const Chip(
                     label: Text('requires auth'),
@@ -92,8 +91,9 @@ class _EndpointRunnerPageState extends State<EndpointRunnerPage> {
                   controller: _controllers[input.key],
                   keyboardType: input.keyboardType,
                   obscureText: input.obscureText,
-                  maxLines:
-                      input.keyboardType == TextInputType.multiline ? 4 : 1,
+                  maxLines: input.keyboardType == TextInputType.multiline
+                      ? 4
+                      : 1,
                   decoration: InputDecoration(
                     labelText: input.label,
                     hintText: input.hint,
@@ -111,7 +111,9 @@ class _EndpointRunnerPageState extends State<EndpointRunnerPage> {
                       height: 16,
                       width: 16,
                       child: CircularProgressIndicator(
-                          strokeWidth: 2, color: Colors.white),
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
                     )
                   : const Icon(Icons.play_arrow),
               label: Text(_running ? 'Running…' : 'Run'),
@@ -155,9 +157,10 @@ class _ResultCard extends StatelessWidget {
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
                 const Spacer(),
-                Text('${entry.duration.inMilliseconds} ms',
-                    style:
-                        TextStyle(color: Colors.grey.shade600, fontSize: 12)),
+                Text(
+                  '${entry.duration.inMilliseconds} ms',
+                  style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+                ),
                 IconButton(
                   icon: const Icon(Icons.copy, size: 18),
                   tooltip: 'Copy',

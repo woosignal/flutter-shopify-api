@@ -18,12 +18,18 @@ void main() {
     for (final e in kEndpoints) {
       expect(e.title, isNotEmpty);
       expect(e.group, isNotEmpty);
-      expect(keys.add('${e.group}/${e.title}'), isTrue,
-          reason: 'duplicate ${e.group}/${e.title}');
+      expect(
+        keys.add('${e.group}/${e.title}'),
+        isTrue,
+        reason: 'duplicate ${e.group}/${e.title}',
+      );
       final inputKeys = <String>{};
       for (final input in e.inputs) {
-        expect(inputKeys.add(input.key), isTrue,
-            reason: 'duplicate input key ${input.key} in ${e.title}');
+        expect(
+          inputKeys.add(input.key),
+          isTrue,
+          reason: 'duplicate input key ${input.key} in ${e.title}',
+        );
       }
     }
   });
