@@ -19,6 +19,8 @@ import 'package:dio/dio.dart' show Dio;
 import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
 import 'package:nylo_support/ny_core.dart' hide CollectionItem;
 
+export '/models/response/paypal_checkout_response.dart';
+
 import '/models/response/collection_item_response.dart';
 import '/models/response/products_by_collection_id_response.dart';
 import '/models/response/products_response.dart';
@@ -47,13 +49,14 @@ import '/models/shopify_order.dart';
 import '/models/shopify_shipping_zone.dart';
 import 'models/response/shipping_zones_response.dart';
 import '/models/response/woosignal_app.dart';
+import '/models/response/paypal_checkout_response.dart';
 import '/networking/api_provider.dart';
 import 'package:encrypt/encrypt.dart' as enc;
 import 'package:encrypt/encrypt.dart';
 import 'dart:convert';
 
 /// WooSignal Package version
-const String _wooSignalVersion = "2.4.3";
+const String _wooSignalVersion = "2.5.0";
 
 class WooSignalShopify {
   WooSignalShopify._privateConstructor();
@@ -256,6 +259,45 @@ class WooSignalShopify {
     WooSignalApp wooSignalApp = WooSignalApp.fromJson(response);
     _printLog(wooSignalApp.toString());
     return wooSignalApp;
+  }
+
+  /// Creates a PayPal payment for the store's PayPal account.
+  ///
+  /// WooSignal makes the PayPal call with the PayPal client ID and secret
+  /// saved for the store, so the secret never has to be in the app.
+  /// [transactions] are PayPal REST v1 transactions (`amount`, `description`,
+  /// `item_list`...). Open the response's `approvalUrl` for the buyer, then
+  /// call [payPalExecutePayment] when PayPal sends them to `returnUrl`.
+  Future<PayPalCheckoutResponse> payPalCreatePayment({
+    required List<Map<String, dynamic>> transactions,
+    String? noteToPayer,
+  }) async {
+    dynamic json = await _apiProvider.postWithErrorBody("paypal/payment", {
+      "data": {
+        "transactions": transactions,
+        if (noteToPayer != null) "note_to_payer": noteToPayer,
+      }
+    });
+    PayPalCheckoutResponse response = PayPalCheckoutResponse.fromJson(json);
+    _printLog(response.toString());
+    return response;
+  }
+
+  /// Executes the PayPal payment [paymentId] once the buyer has approved it.
+  ///
+  /// [payerId] is the `PayerID` query parameter PayPal adds to the return URL.
+  /// The response's `saleId` is the PayPal sale to keep with the order.
+  Future<PayPalCheckoutResponse> payPalExecutePayment({
+    required String paymentId,
+    required String payerId,
+  }) async {
+    dynamic json = await _apiProvider.postWithErrorBody(
+        "paypal/payment/${Uri.encodeComponent(paymentId)}/execute", {
+      "data": {"payer_id": payerId}
+    });
+    PayPalCheckoutResponse response = PayPalCheckoutResponse.fromJson(json);
+    _printLog(response.toString());
+    return response;
   }
 
   /// Creates a new payment intent and save details

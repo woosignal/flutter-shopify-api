@@ -148,6 +148,22 @@ class ApiProvider {
     }
   }
 
+  /// HTTP POST request like [post], but when WooSignal answers with an error
+  /// status its JSON body is returned too, so the caller can show why.
+  /// Returns null only when there is no response at all.
+  Future<dynamic> postWithErrorBody(String url, data) async {
+    try {
+      Response response = await _dio.post(url, data: data);
+      return response.data;
+    } on DioException catch (error, stacktrace) {
+      _printLog("$error stackTrace: $stacktrace");
+      return error.response?.data;
+    } catch (error, stacktrace) {
+      _printLog("$error stackTrace: $stacktrace");
+      return null;
+    }
+  }
+
   Future<dynamic> put(String url, data) async {
     try {
       Response response = await _dio.put(url, data: data);

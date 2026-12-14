@@ -1,3 +1,13 @@
+## [2.5.0] - 2026-12-14
+
+### Added
+- `payPalCreatePayment` and `payPalExecutePayment`: WooSignal creates and executes the store's PayPal payments with the PayPal credentials saved on WooSignal, so apps no longer need the PayPal secret. Both return a `PayPalCheckoutResponse` (never null) with `isSuccessful`, `status` and `message`
+- `PayPalCheckoutResponse` model, exported from `package:woosignal_shopify_api/woosignal_shopify_api.dart`
+- `ApiProvider.postWithErrorBody`, which returns WooSignal's error JSON instead of null
+
+### Security
+- Apps that called PayPal themselves had to ship the store's PayPal REST secret, where anyone could extract it from the build. Move to `payPalCreatePayment` / `payPalExecutePayment` and remove `PAYPAL_SECRET_KEY` from the app
+
 ## [2.4.3] - 2026-09-13
 
 ### Changed
