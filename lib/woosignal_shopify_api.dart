@@ -1,6 +1,6 @@
 // ignore: unnecessary_library_name
 library woosignal_shopify_api;
-// Copyright (c) 2026, WooSignal Ltd.
+// Copyright (c) 2027, Mettic Ltd.
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms are permitted
@@ -56,7 +56,7 @@ import 'package:encrypt/encrypt.dart';
 import 'dart:convert';
 
 /// WooSignal Package version
-const String _wooSignalVersion = "2.5.1";
+const String _wooSignalVersion = "2.5.2";
 
 class WooSignalShopify {
   WooSignalShopify._privateConstructor();
